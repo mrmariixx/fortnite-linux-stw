@@ -9,7 +9,6 @@ Two problems solved in this repo:
 | Problem | Fix |
 | --- | --- |
 | Save the World crashes on launch after a failed game update (corrupt pak files) | [`fortnite-fix`](src/fortnite-fix.sh) |
-| Stretched 1720x1080 → 1920x1080 with no black bars, only while Fortnite runs | [gamescope recipe](docs/gamescope-stretched-resolution.md) |
 
 Both are per-game: nothing on the desktop or in the system is changed.
 
