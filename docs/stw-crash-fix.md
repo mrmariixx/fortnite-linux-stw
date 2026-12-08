@@ -83,4 +83,4 @@ Verification progress: 834/834 (100.0%)
 ```
 
 After that Save the World launches, Battle Royale is untouched, and Easy Anti-Cheat
-is happy because no game file was modified — only restored to the official hash.
+is happy because no game file was modified, only restored to the official hash.

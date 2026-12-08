@@ -1,16 +1,15 @@
 # fortnite-linux-stw
 
-Linux tooling for **Fortnite — Save the World** (and Battle Royale) running through
+Linux tooling for **Fortnite: Save the World** (and Battle Royale) running through
 [Heroic Games Launcher](https://heroicgameslauncher.com/) with the `legendary`
 runner, Proton and `umu`.
 
-Two problems solved in this repo:
+Save the World crashes on launch after a failed game update, because one or more
+pak files are left corrupt. [`fortnite-fix`](src/fortnite-fix.sh) removes the
+leftovers of the aborted update and re-downloads only the broken chunks.
 
-| Problem | Fix |
-| --- | --- |
-| Save the World crashes on launch after a failed game update (corrupt pak files) | [`fortnite-fix`](src/fortnite-fix.sh) |
-
-Both are per-game: nothing on the desktop or in the system is changed.
+The tool works on the game install only: nothing on the desktop or in the system
+is changed.
 
 ## Quick start
 
@@ -40,16 +39,16 @@ fortnite-fix --all           verify DLCs too (Save the World, LEGO, UEFN)
 
 What it does, in order:
 
-1. **Preflight** — checks `python3`, locates the `legendary` binary bundled with
+1. **Preflight**: checks `python3`, locates the `legendary` binary bundled with
    Heroic, reads the install path from Heroic's `installed.json`, checks free disk
    space.
-2. **Safety checks** — aborts if Fortnite is running or if `legendary` is already
+2. **Safety checks**: aborts if Fortnite is running or if `legendary` is already
    busy (update/verify in progress). A `flock` prevents two concurrent runs.
-3. **Cleanup** — removes stray `*.o.ucas` / `*.o.utoc` files left by an aborted
+3. **Cleanup**: removes stray `*.o.ucas` / `*.o.utoc` files left by an aborted
    update (keeps `.o.umeta`), printing how many files and how much space.
-4. **Repair** — `legendary -y verify Fortnite` re-downloads **only** the corrupt
+4. **Repair**: `legendary -y verify Fortnite` re-downloads **only** the corrupt
    chunks. No 100+ GB reinstall.
-5. **Log** — everything is written to
+5. **Log**: everything is written to
    `~/.local/state/fortnite-fix/fix-YYYYmmdd-HHMMSS.log`.
 
 Exit code is `0` on success, `1` on failure. The script is idempotent: run it as
@@ -77,12 +76,11 @@ often as you like.
 Small launcher helper: starts Heroic if needed, waits for the initial library
 refresh to finish (it can otherwise cancel the first launch), then fires the
 `heroic://launch?appName=Fortnite&runner=legendary` deep link. Does nothing if the
-game is already running — handy for a keyboard shortcut or a Stream Deck button.
+game is already running, which is handy for a keyboard shortcut or a Stream Deck button.
 
 ## Documentation
 
 - [Save the World crash: root cause and manual fix](docs/stw-crash-fix.md)
-- [Stretched resolution with gamescope (no black bars)](docs/gamescope-stretched-resolution.md)
 
 ## Tested on
 

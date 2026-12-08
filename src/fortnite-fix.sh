@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  fortnite-fix — repair Fortnite on Linux (Heroic + legendary)
+#  fortnite-fix: repair Fortnite on Linux (Heroic + legendary)
 # =============================================================================
 #  Why this exists: interrupted Fortnite updates leave corrupt pak files
 #  (e.g. pakchunk11-WindowsClient.ucas) and stray *.o.ucas / *.o.utoc
@@ -39,7 +39,7 @@ ALL=0
 
 usage() {
   cat <<'EOF'
-fortnite-fix — repair Fortnite on Linux (Heroic + legendary)
+fortnite-fix: repair Fortnite on Linux (Heroic + legendary)
 
 Usage:
   fortnite-fix                repair: clean leftovers + verify/repair files
